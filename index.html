@@ -46,7 +46,7 @@
   .logo a {
     font-size: 28px;
     font-weight: 700;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.4px;
     text-decoration: none;
     color: #000000;
     font-family: 'Helvetica Neue', Arial, sans-serif;
@@ -63,7 +63,8 @@
     text-transform: uppercase;
     color: #555555;
   }
-  nav ul { list-style: none; display: flex; gap: 30px; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul li a, .logo a { white-space: nowrap; }
   nav ul li a {
     text-decoration: none;
     color: #000000;
@@ -124,8 +125,8 @@
   h1 {
     font-size: 7vw;
     font-weight: 700;
-    letter-spacing: -4px;
-    line-height: 0.9;
+    letter-spacing: -1px;
+    line-height: 0.98;
     text-transform: uppercase;
     margin-bottom: 40px;
     opacity: 0;
@@ -603,9 +604,9 @@
   .venture-name {
     font-size: 46px;
     font-weight: 700;
-    letter-spacing: -2px;
+    letter-spacing: -0.6px;
     text-transform: uppercase;
-    line-height: 0.95;
+    line-height: 1;
   }
   .venture-tagline {
     font-size: 11px;
@@ -668,7 +669,7 @@
   .venture-stat-num {
     font-size: 30px;
     font-weight: 700;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.5px;
     line-height: 1;
   }
   .venture-stat-label {
@@ -819,9 +820,9 @@
   .build-name {
     font-size: 22px;
     font-weight: 700;
-    letter-spacing: -0.6px;
+    letter-spacing: 0;
     text-transform: uppercase;
-    line-height: 1.1;
+    line-height: 1.15;
   }
   .build-lede {
     font-size: 14px;
@@ -839,6 +840,12 @@
   }
 
   /* ── MOBILE ── */
+  @media (max-width: 1100px) {
+    nav ul { display: none; }
+    .hamburger { display: flex; }
+    nav ul.open { display: flex; position: fixed; top: 80px; left: 0; right: 0; background: #fff; border-bottom: 1px solid #000; flex-direction: column; gap: 0; z-index: 999; }
+    nav ul.open li a { display: block; padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+  }
   @media (max-width: 900px) {
     nav { padding: 20px 24px; }
     nav ul { display: none; }
@@ -859,7 +866,7 @@
     }
     .hamburger { display: flex; }
     header { padding: 160px 24px 60px; min-height: auto; }
-    h1 { font-size: 13vw; letter-spacing: -2px; }
+    h1 { font-size: 13vw; letter-spacing: -0.5px; }
     section { padding: 80px 24px; }
     .split-grid { grid-template-columns: 1fr; gap: 60px; }
     .job-summary { grid-template-columns: 1fr auto; gap: 16px; }
@@ -867,7 +874,7 @@
     .contact-link { font-size: 22px; }
     .project-placard { padding: 28px; }
     .venture-head { grid-template-columns: 1fr; gap: 36px; padding-bottom: 32px; }
-    .venture-name { font-size: 34px; letter-spacing: -1px; }
+    .venture-name { font-size: 34px; letter-spacing: -0.3px; }
     .venture-side {
       border-left: none;
       border-top: 1px solid #eeeeee;
@@ -913,7 +920,7 @@
   <div class="subtitle">Business Analyst</div>
   <h1>Priyaansh<br>Makhija</h1>
   <p class="summary">
-    Analytical specialist experienced in process mapping, ERP support, and performance analysis. Proven in gathering requirements, engaging stakeholders, and optimising workflows — with hands-on proficiency in Power BI, SQL, Advanced Excel, and SAP MM. In 2026 I turned that business lens into building: a 3D home décor storefront, two live AI chat assistants, a browser robot that audits ad tracking, an AI job-search agent and interactive 3D rooms — each designed, built and shipped solo with AI as my development partner.
+    Analytical specialist experienced in process mapping, ERP support, and performance analysis. Proven in gathering requirements, engaging stakeholders, and optimising workflows — with hands-on proficiency in Power BI, SQL, Advanced Excel, and SAP MM. In 2026 I put that business lens to work with AI: I built Urban Nest, a live store that doubles as a catalogue of AI projects — a shopping chatbot, automated product listing, AI-generated 3D, an analytics dashboard and search growth — plus a tracking auditor and a sales dashboard for hiring assignments.
   </p>
 </header>
 
@@ -976,24 +983,9 @@
             <li>AI-Assisted Development (Claude Code)</li>
             <li>LLM Chat Assistants (Workers AI / Qwen)</li>
             <li>Prompt &amp; Knowledge-Base Design</li>
-            <li>AI Agents &amp; Scheduled Routines</li>
-            <li>Generative 3D (Meshy API) &amp; Imagery (Gemini)</li>
+            <li>Process Automation with AI</li>
+            <li>Generative AI: 3D (Meshy), Images (Gemini)</li>
             <li>Browser Automation (Playwright)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="skill-placard open" tabindex="0" role="button" aria-expanded="true">
-      <h3>3D &amp; Spatial Web <span class="skill-chevron">+</span></h3>
-      <div class="skill-expand">
-        <div class="skill-expand-inner">
-          <ul>
-            <li>Blender (Python scripting)</li>
-            <li>Cycles Lighting &amp; Lightmap Baking</li>
-            <li>Three.js / WebGL Viewers</li>
-            <li>glTF, Draco &amp; WebP Compression</li>
-            <li>model-viewer &amp; Spline</li>
           </ul>
         </div>
       </div>
@@ -1006,6 +998,7 @@
           <ul>
             <li>HTML, CSS &amp; JavaScript (no frameworks)</li>
             <li>Node.js Build &amp; Data Tooling</li>
+            <li>Three.js &amp; Blender Python (3D)</li>
             <li>Supabase / PostgreSQL &amp; Row-Level Security</li>
             <li>Cloudflare Pages, Workers, DNS &amp; Email</li>
             <li>Netlify Functions &amp; GitHub Actions</li>
@@ -1022,9 +1015,7 @@
           <ul>
             <li>SEO (Search Console, Keyword Research)</li>
             <li>Ad Tracking: GA4, Meta Pixel, Google Ads</li>
-            <li>Email Systems (Resend, SPF/DKIM)</li>
-            <li>Reels, Carousels &amp; AI Video Prompts</li>
-            <li>Brand &amp; Print Ad Design</li>
+            <li>Content Automation (Reels)</li>
           </ul>
         </div>
       </div>
@@ -1158,14 +1149,13 @@
   <div class="venture-head">
     <div>
       <div class="venture-name">Urban Nest</div>
-      <div class="venture-tagline">Just The Right Feel</div>
+      <div class="venture-tagline">A catalogue of AI projects in one live store</div>
       <p class="venture-lede">
-        A home d&eacute;cor storefront for the Indian market, taken from an empty folder to a live
-        site solo &mdash; product thinking, interface, 3D, database, admin panel and deploys.
-        Visitors walk through rooms I built in Blender, tap a piece and turn it over in their
-        hands, or ask Enma, the site's AI assistant, to find one. Nothing here is a template or a
-        page builder: the site is plain HTML, CSS and JavaScript with no framework, and a new
-        product goes from a single Amazon link to a live listing with its own 3D model automatically.
+        A home d&eacute;cor storefront I built solo to learn, by shipping, what AI can do for a
+        business. It is not one project but several: an AI shopping assistant, an automated
+        product-listing pipeline, an AI-generated 3D catalogue, an analytics dashboard, search
+        growth and a no-code admin. Each one started from a real operational problem, and all of
+        them run together on one live site.
       </p>
       <a class="venture-live" href="https://storeurbannest.in" target="_blank" rel="noopener">Visit the live site &#8599;</a>
     </div>
@@ -1173,31 +1163,31 @@
     <div class="venture-side">
       <div class="venture-side-row">
         <div class="venture-side-label">Role</div>
-        <div class="venture-side-value">Founder &amp; sole builder</div>
+        <div class="venture-side-value">Sole builder: scoping, design, build, testing</div>
       </div>
       <div class="venture-side-row">
         <div class="venture-side-label">Period</div>
         <div class="venture-side-value">May 2026 &mdash; November 2026</div>
       </div>
       <div class="venture-side-row">
-        <div class="venture-side-label">Scope</div>
-        <div class="venture-side-value">Storefront, 3D rooms, AI shopping assistant, SEO article pages, analytics and a full content admin</div>
+        <div class="venture-side-label">Approach</div>
+        <div class="venture-side-value">Business problem first, then the AI tool that solves it; every output reviewed and tested before it ships</div>
       </div>
       <div class="venture-side-row">
         <div class="venture-side-label">Core Tools</div>
-        <div class="venture-side-value">Claude Code &middot; Blender &middot; Three.js &middot; Meshy &middot; Supabase &middot; Cloudflare</div>
+        <div class="venture-side-value">Claude Code &middot; Workers AI &middot; Meshy &middot; Supabase &middot; Cloudflare</div>
       </div>
     </div>
   </div>
 
   <div class="venture-stats">
     <div class="venture-stat">
-      <div class="venture-stat-num">100+</div>
-      <div class="venture-stat-label">3D models generated<br>&amp; optimised</div>
+      <div class="venture-stat-num">8</div>
+      <div class="venture-stat-label">AI-built systems<br>in one live store</div>
     </div>
     <div class="venture-stat">
-      <div class="venture-stat-num">3</div>
-      <div class="venture-stat-label">Walk-through 3D rooms<br>built in Blender</div>
+      <div class="venture-stat-num">100+</div>
+      <div class="venture-stat-label">3D models generated<br>by AI &amp; optimised</div>
     </div>
     <div class="venture-stat">
       <div class="venture-stat-num">200+</div>
@@ -1205,11 +1195,11 @@
     </div>
     <div class="venture-stat">
       <div class="venture-stat-num">300+</div>
-      <div class="venture-stat-label">Commits, every change<br>reviewed before it shipped</div>
+      <div class="venture-stat-label">Commits, each change<br>reviewed before it shipped</div>
     </div>
     <div class="venture-stat">
       <div class="venture-stat-num">39K</div>
-      <div class="venture-stat-label">Lines of hand-written<br>HTML, CSS &amp; JS</div>
+      <div class="venture-stat-label">Lines of HTML, CSS<br>&amp; JavaScript</div>
     </div>
     <div class="venture-stat">
       <div class="venture-stat-num">0</div>
@@ -1217,191 +1207,194 @@
     </div>
   </div>
 
-  <div class="venture-subhead">The Build</div>
-  <div class="stack-grid">
+  <div class="venture-subhead">The Projects Inside</div>
+  <div class="build-grid">
 
-    <div class="stack-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="stack-head">
-        <span class="stack-name">AI-Assisted Production</span>
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">01 &middot; Conversational AI</div>
+      <div class="build-head">
+        <span class="build-name">AI Shopping Assistant</span>
         <span class="stack-chevron">+</span>
       </div>
+      <p class="build-lede">Enma, a chatbot that helps visitors find pieces from the live catalogue, quotes real prices and logs every conversation with a summary.</p>
       <div class="stack-tags">
-        <span class="tool-tag">Claude Code</span>
-        <span class="tool-tag">Meshy API</span>
-        <span class="tool-tag">Workers AI</span>
-        <span class="tool-tag">Gemini</span>
-        <span class="tool-tag">Prompt Engineering</span>
-      </div>
-      <div class="stack-expand">
-        <div class="stack-expand-inner">
-          <div class="stack-body">
-            <ul class="detail-steps">
-              <li>Automated listing: paste an Amazon link and a script pulls the details and photos, cuts the product out of its background, sends it to Meshy for a 3D model, compresses it, checks it renders, and files a draft listing.</li>
-              <li>Enma, an AI shopping assistant, answers visitors using the live catalogue (it is handed only the pieces that match what the visitor asked), quotes real prices, shows picture cards and never makes promises.</li>
-              <li>Ran the build with Claude Code across 300+ commits, directing the architecture and reviewing every change; nothing generated ships until it has been checked in a real browser.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stack-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="stack-head">
-        <span class="stack-name">3D &amp; Spatial Web</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <div class="stack-tags">
-        <span class="tool-tag">Blender</span>
-        <span class="tool-tag">Three.js</span>
-        <span class="tool-tag">model-viewer</span>
-        <span class="tool-tag">glTF / Draco</span>
-      </div>
-      <div class="stack-expand">
-        <div class="stack-expand-inner">
-          <div class="stack-body">
-            <ul class="detail-steps">
-              <li>Bedroom, bathroom and living room built at real size by Python scripts in Blender, with lighting baked into the surfaces so they look rendered but run on a phone.</li>
-              <li>A custom Three.js viewer: dots pinned to each product, tap for its card, step from piece to piece with a camera that always frames it clearly.</li>
-              <li>Rooms load a light preview first and sharpen afterwards, cutting the wait to a visible room from 28 s to 5.5 s on a slow connection.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stack-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="stack-head">
-        <span class="stack-name">Data &amp; Backend</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <div class="stack-tags">
+        <span class="tool-tag">LLM (Qwen)</span>
+        <span class="tool-tag">Cloudflare Workers AI</span>
+        <span class="tool-tag">Prompt Design</span>
         <span class="tool-tag">Supabase</span>
-        <span class="tool-tag">PostgreSQL</span>
-        <span class="tool-tag">Row-Level Security</span>
-        <span class="tool-tag">Auth</span>
-        <span class="tool-tag">Cloudflare</span>
-        <span class="tool-tag">Object Storage</span>
       </div>
-      <div class="stack-expand">
-        <div class="stack-expand-inner">
-          <div class="stack-body">
-            <ul class="detail-steps">
-              <li>Database tables drive every product, article, room and hotspot on the site &mdash; a content edit is live the moment it is saved, with no deploy in between.</li>
-              <li>Row-level security is the real guard: the public key is public by design, so write access is enforced in the database rather than trusted to the client.</li>
-              <li>Moved hosting to Cloudflare (domains, DNS, email routing) and wrote server functions that give every article and product its own searchable page and a live sitemap.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Each question is matched against the catalogue and only the relevant pieces are handed to the model, which keeps answers accurate and inside the free usage tier.</li>
+          <li>Business rules written into its instructions: real prices only, no promises, complex questions handed to a person.</li>
+          <li>Every chat is saved with an AI-written note on what the visitor wanted, readable in the admin panel.</li>
+          <li>When the AI provider retired the model, migrated to a new one and cut the wait for a first reply from about 10 s to 1.5 s.</li>
+        </ul>
+      </div></div></div>
     </div>
 
-    <div class="stack-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="stack-head">
-        <span class="stack-name">Build Tooling</span>
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">02 &middot; Process Automation</div>
+      <div class="build-head">
+        <span class="build-name">One-Link Product Listing</span>
         <span class="stack-chevron">+</span>
       </div>
+      <p class="build-lede">Paste one Amazon link and a script does the rest: details, photos, a 3D model and a draft listing, so the only manual step is choosing the product.</p>
       <div class="stack-tags">
         <span class="tool-tag">Node.js</span>
-        <span class="tool-tag">gltf-transform</span>
-        <span class="tool-tag">sharp</span>
-        <span class="tool-tag">Git</span>
-        <span class="tool-tag">VS Code</span>
-        <span class="tool-tag">Wrangler</span>
+        <span class="tool-tag">Meshy API</span>
+        <span class="tool-tag">AI Background Removal</span>
       </div>
-      <div class="stack-expand">
-        <div class="stack-expand-inner">
-          <div class="stack-body">
-            <ul class="detail-steps">
-              <li>Wrote a model pipeline (textures re-encoded through sharp, geometry compressed with Draco) that cut the published models from 107 MB to 30 MB with no visible loss.</li>
-              <li>A regression check snapshots every page before a change and compares after, so a fix in one place cannot quietly break another.</li>
-              <li>Every deploy goes through one script that logs what changed and when, giving a plain history of what is live.</li>
-            </ul>
-          </div>
-        </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Reads the product page, skips anything already listed, and re-hosts the photos in a web-friendly format.</li>
+          <li>Cuts the product out of its best photo and sends it to an image-to-3D AI, then compresses the model and checks it really renders.</li>
+          <li>Files everything as a draft for a final human check before it goes live.</li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">03 &middot; Generative AI</div>
+      <div class="build-head">
+        <span class="build-name">AI-Generated 3D Catalogue</span>
+        <span class="stack-chevron">+</span>
       </div>
+      <p class="build-lede">100+ products turned into 3D models a shopper can spin and zoom, plus walk-through rooms that show them in place.</p>
+      <div class="stack-tags">
+        <span class="tool-tag">Meshy</span>
+        <span class="tool-tag">Blender Python</span>
+        <span class="tool-tag">Three.js</span>
+      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Set quality rules for AI output: choose the right source photo, rebuild a model when the result looks off, never ship one unchecked.</li>
+          <li>Compression pipeline cut the published models from 107 MB to 30 MB with no visible loss, so pages load on a phone.</li>
+          <li>Rooms are generated by Python scripts in Blender rather than drawn by hand, so a change is one edit and a rebuild.</li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">04 &middot; Analytics</div>
+      <div class="build-head">
+        <span class="build-name">Traffic &amp; Catalogue Dashboard</span>
+        <span class="stack-chevron">+</span>
+      </div>
+      <p class="build-lede">One admin screen that answers the daily questions: how many people came, from where, what they looked at, and what in the catalogue needs attention.</p>
+      <div class="stack-tags">
+        <span class="tool-tag">Cloudflare Analytics API</span>
+        <span class="tool-tag">GraphQL</span>
+        <span class="tool-tag">KPI Design</span>
+      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Visits, page views, room views, top pages, referrers, countries and devices over 7 or 30 days, with bots and admin visits filtered out.</li>
+          <li>Catalogue health beside it: live vs draft items, items with 3D, and broken or unchecked product links.</li>
+          <li>Data is fetched server-side behind an admin check, so no analytics key ever reaches the browser.</li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">05 &middot; Search Growth</div>
+      <div class="build-head">
+        <span class="build-name">SEO from Zero to 200+ Pages</span>
+        <span class="stack-chevron">+</span>
+      </div>
+      <p class="build-lede">Found that the site's articles could not be found on Google at all, fixed the cause, and grew to 200+ indexed pages.</p>
+      <div class="stack-tags">
+        <span class="tool-tag">Search Console</span>
+        <span class="tool-tag">Keyword Research</span>
+        <span class="tool-tag">Server Functions</span>
+      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Root cause: articles opened in a pop-up with no address of their own. Built real pages for every article, product and category, plus a live sitemap.</li>
+          <li>Picked reachable search phrases (good volume, low competition) and rewrote titles in the words Indian shoppers actually type.</li>
+          <li>Added canonical tags, descriptions and share previews across the site.</li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">06 &middot; Content Automation</div>
+      <div class="build-head">
+        <span class="build-name">Reel Studio</span>
+        <span class="stack-chevron">+</span>
+      </div>
+      <p class="build-lede">Pick a template and the products, and the admin panel renders a finished Instagram reel as an MP4, straight from the live catalogue.</p>
+      <div class="stack-tags">
+        <span class="tool-tag">Canvas Rendering</span>
+        <span class="tool-tag">Video Export</span>
+        <span class="tool-tag">AI Video Prompts</span>
+      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Six templates: product story, collection roundup, rapid-fire montage, quote card, customer testimonial and room tour.</li>
+          <li>Pulls names, prices, photos, articles and reviews from the database, so a reel is never out of date.</li>
+          <li>Wrote beat-by-beat prompts for AI-generated video and AI cover images for the rooms.</li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">07 &middot; Operations</div>
+      <div class="build-head">
+        <span class="build-name">No-Code Admin Panel</span>
+        <span class="stack-chevron">+</span>
+      </div>
+      <p class="build-lede">A password-protected control panel so someone who has never seen the code can run the whole site, with every change live the moment it is saved.</p>
+      <div class="stack-tags">
+        <span class="tool-tag">Supabase / PostgreSQL</span>
+        <span class="tool-tag">Row-Level Security</span>
+        <span class="tool-tag">Auth</span>
+      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Products and prices, articles with a Word-style editor, room layouts by drag and drop, feedback and subscribers.</li>
+          <li>A link checker walks every Amazon product link, marks the ones that have gone and lists price changes to accept.</li>
+          <li>Write access is enforced in the database itself, not trusted to the browser.</li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="build-kicker">08 &middot; Delivery &amp; Quality</div>
+      <div class="build-head">
+        <span class="build-name">How It Was Run</span>
+        <span class="stack-chevron">+</span>
+      </div>
+      <p class="build-lede">The working habits behind the build: test before release, log every deploy, and make platform decisions on cost and risk.</p>
+      <div class="stack-tags">
+        <span class="tool-tag">Claude Code</span>
+        <span class="tool-tag">Git &amp; GitHub</span>
+        <span class="tool-tag">Cloudflare</span>
+      </div>
+      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
+        <ul class="detail-steps">
+          <li>Directed AI as a development partner across 300+ commits: I set the requirements, reviewed each change and tested it in a real browser.</li>
+          <li>A regression check snapshots every page before a change and compares after, so a fix in one place cannot quietly break another.</li>
+          <li>When the old host's credit limits paused releases, compared options and moved hosting, domains and email to Cloudflare's free tier with no downtime.</li>
+        </ul>
+      </div></div></div>
     </div>
 
   </div>
-
-  <div class="venture-subhead">The Admin Panel</div>
-  <p class="venture-note">
-    The part I am proudest of. Rather than hand the site back to a developer every time a price
-    changes, I built a password-protected control panel behind it &mdash; one screen per kind of
-    content. Everything below is editable from a browser, by someone who has never seen the code,
-    and it is live on the site the moment it is saved.
-  </p>
-  <ul class="decision-list">
-    <li><strong>Products &amp; collection.</strong> Add a piece, set its price, specs, photos and 3D model, and file it under a category. The storefront picks it up immediately.</li>
-    <li><strong>Dashboard.</strong> Visits, page views, room views, top pages, referrers, countries and devices over 7 or 30 days, plus catalogue counts and link health, on one screen.</li>
-    <li><strong>Rooms editor.</strong> Open any 3D room, drag a piece or its dot to a new spot, add a product from the catalogue, set its camera view, undo, and save. The live room updates without a rebuild.</li>
-    <li><strong>AI chat log.</strong> Every conversation with Enma, the AI assistant, with a short note on what the visitor wanted.</li>
-    <li><strong>Amazon link checker.</strong> One button walks every product link, marks the ones that have gone and lists price changes to accept.</li>
-    <li><strong>The Nest Edit.</strong> Write and format articles in a Word-style toolbar &mdash; headings, italics, numbered lists &mdash; and see them render on the public page exactly as written.</li>
-    <li><strong>Reel Studio.</strong> Choose a template and the products to feature, and the panel renders a finished Instagram reel as a real MP4, ready to post.</li>
-    <li><strong>Social &amp; share tools.</strong> Turn any article into an Instagram feed image, draft its caption, and generate the link preview that shows up when the site is shared.</li>
-    <li><strong>Feedback &amp; subscribers.</strong> Visitor messages and the mailing list, readable in one place instead of an inbox.</li>
-  </ul>
 </section>
 
 <!-- AI BUILDS -->
 <section id="builds" class="reveal">
-  <div class="section-title">AI Builds</div>
+  <div class="section-title">More AI Builds</div>
   <p class="venture-note">
-    Everything below was scoped, designed and shipped by me, with AI as the development partner:
-    I decide what gets built and why, check every result in a real browser, and can explain each
-    choice. Tap a card for the detail.
+    Two pieces built for hiring assignments. Each one starts from a business question and ends
+    with something a team could use the next morning.
   </p>
 
   <div class="build-grid">
 
     <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">Website &middot; AI Assistant &middot; Nov 2026</div>
-      <div class="build-head">
-        <span class="build-name">Motif Labs</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <p class="build-lede">A six-page website for a retail-technology studio, with Jarvis, an AI chat assistant that talks to visitors and writes up each lead.</p>
-      <div class="stack-tags">
-        <span class="tool-tag">Cloudflare Workers AI</span>
-        <span class="tool-tag">Qwen LLM</span>
-        <span class="tool-tag">Supabase</span>
-        <span class="tool-tag">Resend</span>
-      </div>
-      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
-        <ul class="detail-steps">
-          <li>Jarvis streams its replies and, after each one, writes a lead summary (what the visitor needs, what to cover on the call, preferred call time) saved for follow-up.</li>
-          <li>Its knowledge base is written from the business rules: what is offered, rough timelines, and never a price. Cut its wait to first word from 5&ndash;23 s to about 1.5 s.</li>
-          <li>Interactive pages instead of text walls: a quiz, a time-saved calculator, sample dashboards, and floor-plan blueprints drawn from the real 3D room files.</li>
-          <li>Set up the domain, DNS and email end to end, plus an email outreach tool with preview, approval and opt-out built in.</li>
-        </ul>
-      </div></div></div>
-      <a class="venture-live build-link" href="https://motiflabs.in" target="_blank" rel="noopener">Visit motiflabs.in &#8599;</a>
-    </div>
-
-    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">3D Sample Build &middot; Oct 2026</div>
-      <div class="build-head">
-        <span class="build-name">Pharmacy Dispensary in 3D</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <p class="build-lede">An interactive pharmacy counter showing a Canadian packaging supplier's real products in use, built as a sample and presented to the company's owners.</p>
-      <div class="stack-tags">
-        <span class="tool-tag">Blender Python</span>
-        <span class="tool-tag">Three.js</span>
-        <span class="tool-tag">Lightmap Baking</span>
-      </div>
-      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
-        <ul class="detail-steps">
-          <li>Vials, label rolls, blister packs and a dispensing machine modelled at their published sizes, using the supplier's own product photos for labels and print.</li>
-          <li>Tap any product to fly the camera to it and open a card linking to its page on the supplier's store.</li>
-          <li>Merged 1,049 meshes into 229 and cut the work per frame from 52 ms to 14 ms without changing the look.</li>
-        </ul>
-      </div></div></div>
-      <a class="venture-live build-link" href="https://motiflabs.in/rooms/pharmacy/" target="_blank" rel="noopener">Walk through it &#8599;</a>
-    </div>
-
-    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">Hiring Assignment &middot; Oct 2026</div>
+      <div class="build-kicker">Marketing Analytics &middot; Oct 2026</div>
       <div class="build-head">
         <span class="build-name">Landing Page Pre-Flight Auditor</span>
         <span class="stack-chevron">+</span>
@@ -1426,29 +1419,7 @@
     </div>
 
     <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">AI Agent &middot; Jul &ndash; Nov 2026</div>
-      <div class="build-head">
-        <span class="build-name">Job Scout Agent</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <p class="build-lede">A scheduled AI agent that runs every hour on weekdays, reads job boards and 70+ company career pages, and judges each opening against my r&eacute;sum&eacute;s rather than its title.</p>
-      <div class="stack-tags">
-        <span class="tool-tag">Claude Agent</span>
-        <span class="tool-tag">Browser Automation</span>
-        <span class="tool-tag">Workday / Greenhouse / Lever APIs</span>
-      </div>
-      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
-        <ul class="detail-steps">
-          <li>Pulls career-page listings through their public job APIs and reads the big job boards in a browser, then removes anything already seen.</li>
-          <li>Scores fit from the job description, reports the real posting age, and queues matches with their links.</li>
-          <li>A second scout reads LinkedIn hiring posts, finds the real apply link or contact, and filters out scams (for example a personal Gmail claiming a large company).</li>
-          <li>Can prepare email drafts for review, but never sends or applies on its own: every application is a human decision.</li>
-        </ul>
-      </div></div></div>
-    </div>
-
-    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">Hiring Assignment &middot; Oct 2026</div>
+      <div class="build-kicker">E-commerce Analytics &middot; Oct 2026</div>
       <div class="build-head">
         <span class="build-name">Sales &amp; Ad-Spend Dashboard</span>
         <span class="stack-chevron">+</span>
@@ -1469,72 +1440,9 @@
       </div></div></div>
     </div>
 
-    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">SEO &middot; Oct &ndash; Nov 2026</div>
-      <div class="build-head">
-        <span class="build-name">Search Growth for Urban Nest</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <p class="build-lede">Found that the site's articles could not be found on Google at all, fixed the cause, and took the store to 200+ indexed pages.</p>
-      <div class="stack-tags">
-        <span class="tool-tag">Search Console</span>
-        <span class="tool-tag">Keyword Research</span>
-        <span class="tool-tag">Cloudflare Functions</span>
-      </div>
-      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
-        <ul class="detail-steps">
-          <li>Articles opened in a pop-up with no address of their own; built real pages for every article, product and category, plus a live sitemap.</li>
-          <li>Chose reachable search phrases (good volume, low competition) and rewrote titles in the words Indian shoppers actually type.</li>
-          <li>Added canonical tags, share previews and descriptions across the site.</li>
-        </ul>
-      </div></div></div>
-    </div>
-
-    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">Content &middot; Aug &ndash; Nov 2026</div>
-      <div class="build-head">
-        <span class="build-name">Brand, Reels &amp; Print</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <p class="build-lede">The creative side: a reel generator, brand marks, social carousels and A4 magazine ads for both brands.</p>
-      <div class="stack-tags">
-        <span class="tool-tag">Canvas / MP4</span>
-        <span class="tool-tag">AI Video Prompts</span>
-        <span class="tool-tag">Gemini</span>
-        <span class="tool-tag">SVG</span>
-      </div>
-      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
-        <ul class="detail-steps">
-          <li>Reel Studio: six templates (product story, roundup, rapid-fire montage, quote, testimonial, room tour) that render finished MP4s from the live catalogue.</li>
-          <li>Designed the Motif Labs logo, room cover images with Gemini, and beat-by-beat prompts for AI-generated video reels.</li>
-          <li>Print-ready A4 magazine ads and four-slide Instagram carousels.</li>
-        </ul>
-      </div></div></div>
-    </div>
-
-    <div class="build-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="build-kicker">Game &middot; Oct 2026</div>
-      <div class="build-head">
-        <span class="build-name">Moksha Patam</span>
-        <span class="stack-chevron">+</span>
-      </div>
-      <p class="build-lede">The original Indian snakes and ladders, where virtues lift you and vices pull you down, as a single-file web game for two to six players.</p>
-      <div class="stack-tags">
-        <span class="tool-tag">HTML / CSS / JS</span>
-        <span class="tool-tag">SVG</span>
-        <span class="tool-tag">CSS 3D</span>
-      </div>
-      <div class="stack-expand"><div class="stack-expand-inner"><div class="stack-body">
-        <ul class="detail-steps">
-          <li>Virtue and vice squares taken from documented sources, with Devanagari and English labels on a hand-drawn miniature-style board.</li>
-          <li>3D dice, pass-and-play turns, and the traditional rules (a six rolls again, no overshooting 100).</li>
-          <li>No libraries at all, so it can be packaged as an Android app.</li>
-        </ul>
-      </div></div></div>
-    </div>
-
   </div>
 </section>
+
 
 <!-- ARCHITECTURE -->
 <section id="projects" class="reveal">
